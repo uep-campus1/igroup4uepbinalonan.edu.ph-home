@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>University of Eastern Pangasinan</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+    :root{
+        --primary:#001f3f;
+        --accent:#000000;
+        --bg:#ffffff;
+        --card:#ffffff;
+        --text:#444;
+        --heading:#111;
+        --border:#e8e8e8;
+    }
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, sans-serif;
+        transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+
+    body{
+        background:var(--bg);
+        color:var(--text);
+        line-height: 1.6;
+        padding-top: 105px;
+    }
+
+    .container{
+        width:90%;
+        max-width:1200px;
+        margin:auto;
+    }
+
+    
+    .top-bar{
+        background:var(--primary);
+        color:white;
+        padding:10px 0;
+        font-size:14px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 101;
+    }
+
+    .top-flex{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        flex-wrap:wrap;
+    }
+
+    .login-btn{
+        background:white;
+        color:var(--primary);
+        border:none;
+        padding:6px 12px;
+        border-radius:20px;
+        cursor:pointer;
+        font-weight:bold;
+    }
+
+    
+    header{
+        background:var(--bg);
+        padding:15px 0;
+        border-bottom:1px solid var(--border);
+        position: fixed;
+        top: 40px;      
+        left: 0;
+        width: 100%;    
+        z-index: 100;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .header-flex{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        flex-wrap:wrap;
+    }
+
+    .logo{
+        display:flex;
+        align-items:center;
+        gap:10px;
+        font-size:26px;
+        font-weight:bold;
+        color:var(--primary);
+    }
+
+    .logo img{
+        width:50px;
+        height:50px;
+        border-radius:50%;
+        object-fit:cover;
+    }
+
+    nav ul{
+        list-style:none;
+        display:flex;
+        gap:10px;
+    }
+
+    nav ul li a{
+        color:var(--primary);
+        padding:10px 15px;
+        text-decoration:none;
+        font-size:14px;
+        font-weight:bold;
+        cursor: pointer;
+    }
+
+    nav ul li a:hover,
+    nav ul li.active a{
+        background:var(--primary);
+        color:white !important;
+        border-radius:5px;
+    }
+
+    .page{
+        display:none;
+        min-height:600px;
+        animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page.active{
+        display:block;
+    }
+
+    .hero{
+        height:520px;
+        background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+        url("NT74So-1650971998.jpg");
+        background-size:cover;
+        background-position:center;
+        display:flex;
+        justify-content:flex-end;
+        align-items:center;
+        padding-right:100px;
+        color:white;
+    }
+
+    .hero-box {
+        text-align: left;
+        max-width: 600px;
+    }
+
+    .hero h1{
+        font-size:50px;
+        margin:15px 0;
+    }
+
+    .section{
+        padding:60px 0;
+    }
+
+    .section-title{
+        font-size:30px;
+        margin-bottom:30px;
+        color:var(--heading);
+        border-left:5px solid var(--primary);
+        padding-left:10px;
+    }
+
+    .grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+        gap:25px;
+    }
+
+    .card{
+        background:var(--card);
+        border:1px solid var(--border);
+        padding:30px;
+        border-radius:12px;
+        text-align:center;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent);
+    }
+
+    .enrollment-box{
+        background:var(--card);
+        border:1px solid var(--border);
+        padding:25px;
+        border-radius:8px;
+        text-align:center;
+    }
+
+    label { display: block; margin-bottom: 5px; font-weight: bold; text-align: left; color: var(--heading); }
+    input, textarea, select {
+        width:100%;
+        padding:12px;
+        margin-bottom:15px;
+        border:1px solid var(--border);
+        background: #fff;
+        color: var(--text);
+        border-radius: 4px;
+    }
+
+    .btn{
+        display:inline-block;
+        background:var(--accent);
+        color:white;
+        padding:12px 25px;
+        text-decoration:none;
+        border-radius:6px;
+        margin:10px 5px;
+        font-weight:bold;
+        border: none;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .btn:hover{ transform: scale(1.05); opacity: 0.9; }
+
+    .modal{
+        position:fixed;
+        inset:0;
+        background:rgba(0,0,0,.8);
+        display:none;
+        justify-content:center;
+        align-items:center;
+        z-index: 1000;
+    }
+
+    .modal .modal-box {
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        width: 90%;
+        max-width: 400px;
+    }
+
+    footer{
+        background:#001f3f;
+        color:#aaa;
+        text-align:center;
+        padding:40px;
+        margin-top: 50px;
+    }
+
+    @media(max-width:768px){
+        .hero{ padding:40px; text-align:center; justify-content:center; padding-right: 0; }
+        .hero h1{ font-size:30px; }
+        nav ul { display: none; }
+    }
+</style>
+</head>
+<body>
+
+
+<div class="modal" id="loginModal">
+    <div class="modal-box">
+        <h3 style="margin-bottom:20px;">Student Login</h3>
+        <input type="text" placeholder="Student ID" />
+        <input type="password" placeholder="Password" />
+        <button class="btn" onclick="closeLogin()" style="width:100%">Login</button>
+        <p onclick="closeLogin()" style="margin-top:15px; cursor:pointer; font-size:14px; text-align:center;">Cancel</p>
+    </div>
+</div>
+
+
+<div class="top-bar">
+    <div class="container top-flex">
+        <div>Welcome to University of Eastern Pangasinan</div>
+        <div>
+            <button class="login-btn" onclick="openLogin()"><i class="fas fa-user"></i> Student Login</button>
+        </div>
+    </div>
+</div>
+
+<header>
+    <div class="container header-flex">
+       
+        <nav>
+            <ul id="menu">
+                <li class="active"><a onclick="showPage('home',this)">Home</a></li>
+                <li><a onclick="showPage('about',this)">About</a></li>
+                <li><a onclick="showPage('courses',this)">Courses</a></li>
+                <li><a onclick="showPage('contact',this)">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+
+<section id="home" class="page active">
+    <div class="hero">
+        <div class="hero-box">
+            <p>DO YOU NEED ANY HELP?</p>
+            <h1>WELCOME TO UEP CAMPUS</h1>
+            <a onclick="showPage('about', document.querySelector('#menu li:nth-child(2) a'))" class="btn">READ MORE</a>
+        </div>
+    </div>
+</section>
+
+
+<section id="about" class="page">
+    <div class="section container">
+        <h2 class="section-title">About Us</h2>
+        <p>The University of Eastern Pangasinan is committed to providing world-class education and fostering innovation to prepare future professionals who are equipped with the knowledge, skills, and values necessary to excel in a rapidly evolving global landscape.</p>
+        <div class="video-holder" style="margin: 30px 0; border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+            <video autoplay muted loop playsinline style="width: 100%; aspect-ratio: 19 / 8; object-fit: cover; display: block;">
+                <source src="0511.mp4" type="video/mp4" />
+            </video>
+        </div>
+        <div style="margin-top:20px;">
+            <div id="aboutMenu">
+                <button class="btn" onclick="openAbout('vision')">Vision</button>
+                <button class="btn" onclick="openAbout('mission')">Mission</button>
+                <button class="btn" onclick="openAbout('values')">Core Values</button>
+            </div>
+            <div id="vision" class="about-content" style="display:none; margin-top:20px;">
+                <h4>Vision</h4>
+                <p>A leading local university known to develop excellent and virtuous professionals who are catalysts of progress for both the local and global communities.</p>
+                <button class="btn" onclick="backAbout()">Back</button>
+            </div>
+            <div id="mission" class="about-content" style="display:none; margin-top:20px;">
+                <h4>Mission</h4>
+                <p>University of Eastern Pangasinan is dedicated to producing highly competent and morally responsible UEPians through innovation, industry-focused education, sustainable research, and values-based curriculum.</p>
+                <button class="btn" onclick="backAbout()">Back</button>
+            </div>
+            <div id="values" class="about-content" style="display:none; margin-top:20px;">
+                <h4>Core Values</h4>
+                <ul style="list-style:none;">
+                    <li>Uprightness</li>
+                    <li>Excellence</li>
+                    <li>Passion</li>
+                </ul>
+                <button class="btn" onclick="backAbout()">Back</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section id="courses" class="page">
+    <div class="section container">
+        <h2 class="section-title">Academic Programs</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="546553619_1304618954784616_523598942638580741_n.jpg" alt="BS Info Tech" style="width:60px;height:60px;object-fit:cover;margin-bottom:10px;border-radius:50%;">
+                <h4>BS Information Technology</h4>
+                <p>Application development, systems evaluation, and network infrastructure services.</p>
+            </div>
+            <div class="card">
+                <img src="545868112_1304619044784607_8613926876265559225_n.jpg" alt="BS Accountancy" style="width:60px;height:60px;object-fit:cover;margin-bottom:10px;border-radius:50%;">
+                <h4>BS Accountancy</h4>
+                <p>In-depth instruction in financial statement preparation, taxation, and auditing processes.</p>
+            </div>
+            <div class="card">
+                <img src="545358984_1304619128117932_8074162276282433214_n.jpg" alt="BS Criminology" style="width:60px;height:60px;object-fit:cover;margin-bottom:10px;border-radius:50%;">
+                <h4>BS Criminology</h4>
+                <p>Expert training in policing and public safety protocols.</p>
+            </div>
+            <div class="card">
+                <img src="546177595_1304619028117942_5960758984279451829_n.jpg" alt="BS Education" style="width:60px;height:60px;object-fit:cover;margin-bottom:10px;border-radius:50%;">
+                <h4>BS Education</h4>
+                <p>Supporting the development of the future workforce of professional educators.</p>
+            </div>
+            <div class="card">
+                <img src="545128656_1304619111451267_5503438533661607265_n.jpg" alt="BS Hospitality" style="width:60px;height:60px;object-fit:cover;margin-bottom:10px;border-radius:50%;">
+                <h4>BS Hospitality Management</h4>
+                <p>Prepares students for leadership in hospitality.</p>
+            </div>
+            <div class="card">
+                <img src="546301788_1304618951451283_6615745037207556711_n.jpg" alt="BS Civil Eng" style="width:60px;height:60px;object-fit:cover;margin-bottom:10px;border-radius:50%;">
+                <h4>BS Civil Engineering</h4>
+                <p>Planning and building of contemporary infrastructure.</p>
+            </div>
+            <div class="card">
+                <img src="547068879_1304619021451276_414911893616009000_n.jpg" alt="BS Midwifery" style="width:60px;height:60px;object-fit:cover;margin-bottom:10px;border-radius:50%;">
+                <h4>BS Midwifery</h4>
+                <p>Specialized knowledge in maternal health and pediatric care.</p>
+            </div>
+        </div>
+        <div style="text-align:center; margin-top:50px;">
+            <button onclick="showPage('enrollment')" class="btn" style="padding:15px 50px; font-size:1.1rem;">
+                <i class="fas fa-edit"></i> ENROLL NOW
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ENROLLMENT -->
+<section id="enrollment" class="page">
+    <div class="section container">
+        <h2 class="section-title">Student Enrollment Form</h2>
+        <div class="enrollment-box">
+            <form id="enrollForm" onsubmit="handleEnrollment(event)">
+                <div class="grid" style="grid-template-columns:1fr 1fr; gap:15px;">
+                    <div>
+                        <label>First Name</label>
+                        <input type="text" required placeholder="Enter First Name" />
+                    </div>
+                    <div>
+                        <label>Last Name</label>
+                        <input type="text" required placeholder="Enter Last Name" />
+                    </div>
+                </div>
+                <label>Email Address</label>
+                <input type="email" required placeholder="example@email.com" />
+                <label>Select Course</label>
+                <select required>
+                    <option value="">-- Choose a Program --</option>
+                    <option>BS Information Technology</option>
+                    <option>BS Accountancy</option>
+                    <option>BS Education</option>
+                    <option>BS Civil Engineering</option>
+                    <option>BS Midwifery</option>
+                    <option>BS Business Administration</option>
+                    <option>BS Criminology</option>
+                </select>
+                <button type="submit" class="btn" style="width:100%; padding:15px;">SUBMIT ENROLLMENT</button>
+            </form>
+            <div id="successMsg" style="display:none; color:green; text-align:center; padding:20px;">
+                <i class="fas fa-check-circle fa-3x" style="margin-bottom:15px;"></i>
+                <h2 style="margin-bottom:10px;">Application Submitted!</h2>
+                <p>Thank you for choosing UEP. We will contact you soon.</p>
+                <button onclick="resetEnrollmentForm()" class="btn">Enroll Another</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="page">
+    <div class="section container">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="grid">
+            <div>
+                <input type="text" placeholder="Full Name" />
+                <input type="email" placeholder="Email Address" />
+                <textarea placeholder="Your Message" rows="5"></textarea>
+                <button class="btn">Send Message</button>
+            </div>
+            <div style="padding:20px;">
+                <h3>Get in Touch</h3>
+                <p>Binalonan, Pangasinan</p>
+                <p>(075) 123-4567</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 University of Eastern Pangasinan</p>
+</footer>
+
+<script>
+    function showPage(id, el){
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.querySelectorAll('#menu li').forEach(li => li.classList.remove('active'));
+        if(el) {
+            el.parentElement.classList.add('active');
+        } else {
+            document.querySelectorAll('#menu li a').forEach(a => {
+                if(a.getAttribute('onclick') && a.getAttribute('onclick').includes(id))
+                    a.parentElement.classList.add('active');
+            });
+        }
+        window.scrollTo(0,0);
+    }
+
+    function openLogin(){ document.getElementById('loginModal').style.display='flex'; }
+    function closeLogin(){ document.getElementById('loginModal').style.display='none'; }
+
+    function openAbout(id){
+        document.getElementById('aboutMenu').style.display='none';
+        document.querySelectorAll('.about-content').forEach(c => c.style.display='none');
+        document.getElementById(id).style.display='block';
+    }
+
+    function backAbout(){
+        document.getElementById('aboutMenu').style.display='block';
+        document.querySelectorAll('.about-content').forEach(c => c.style.display='none');
+    }
+
+    function handleEnrollment(e){
+        e.preventDefault();
+        document.getElementById('enrollForm').style.display='none';
+        document.getElementById('successMsg').style.display='block';
+    }
+
+    function resetEnrollmentForm(){
+        document.getElementById('enrollForm').reset();
+        document.getElementById('successMsg').style.display='none';
+        document.getElementById('enrollForm').style.display='block';
+    }
+</script>
+
+</body>
+</html>
